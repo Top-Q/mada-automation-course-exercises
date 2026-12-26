@@ -13,7 +13,7 @@ In 70 minutes your pair writes the agent’s instructions file and then goes thr
 | 2. Rules | Paste the team’s `rules:` into `config.yaml` | 2 min |
 | 3. Propose | The agent writes the change `release-gate-api` | 5 min |
 | 4. Review | Read the change with six questions and fix it | 10 min |
-| 5. Apply | The agent builds the tasks and runs the tests. You approve each step | 15 min |
+| 5. Apply | The agent builds the tasks and runs the tests. You watch, and answer if it pauses | 15 min |
 | 6. Verify | Run the gate yourself, run the whole suite, open Allure, compare with the no-context run | 10 min |
 | 7. Archive | The change becomes `openspec/specs/` | 2 min |
 
@@ -156,9 +156,9 @@ Commit the reviewed change before you apply it.
 /openspec-apply-change release-gate-api
 ```
 
-The agent works through `tasks.md`, one task at a time, and runs each task’s verify command. Approve each step. Stop it if it edits anything in `..\mada`, changes `pages/` or `tests/ui/`, adds a dependency, or writes code that no task asks for.
+The agent works through `tasks.md`, one task at a time, and runs each task’s verify command. It does not wait for you between tasks. Watch it work, and stop it if it edits anything in `..\mada`, changes `pages/` or `tests/ui/`, adds a dependency, or writes code that no task asks for.
 
-**If the agent pauses with a design problem, that is the loop working.** Read its evidence before you approve. A good fix changes `design.md` and `tasks.md` first, then the code. A fix that only raises a timeout or adds a retry hides the problem: redirect it.
+**If the agent pauses with a design problem, that is the loop working.** Read its evidence before you agree to a fix. A good fix changes `design.md` and `tasks.md` first, then the code. A fix that only raises a timeout or adds a retry hides the problem: redirect it.
 
 **Step 6 — Verify.** Run the gate yourself, twice, and then the whole suite once, so you know the Lab 2 UI test still passes:
 
