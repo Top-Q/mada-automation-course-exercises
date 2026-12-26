@@ -1,0 +1,60 @@
+# AI for Test Automation Teams — exercises
+
+Start here. One project, built lab by lab: each lab continues from the one before it.
+
+| Lab | What you do | Time | Starting branch |
+| --- | --- | --- | --- |
+| [Lab 1](lab-1-playwright-teacher.md) | A Playwright teacher (subagent and skill) | 45 min | `lab1-start` |
+| [Lab 2](lab-2-codegen-to-page-objects.md) | Record a test with codegen, then turn it into page objects | 45 min | `lab2-start` |
+| [Lab 3](lab-3-first-openspec-change.md) | The first OpenSpec change (Mada API) | 70 min | `lab3-start` |
+| [Lab 4](lab-4-dispatch-end-to-end.md) | Dispatch, end to end in the UI, with OpenSpec and playwright-cli | 75 min | `lab4-start` |
+| [Lab 5](lab-5-action-catalog.md) | The action catalog | 30 min | `lab5-start` |
+
+> [!TIP]
+> Read the exercises here on GitHub, no need to clone them. Every prompt and command has a copy button, and you always see the latest version.
+
+## Before the first lab
+
+You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 20 or newer, and [uv](https://docs.astral.sh/uv/).
+
+1. **Clone two repositories, next to each other.** The project looks for Mada in the folder beside it:
+
+   ```powershell
+   mkdir ai-course
+   cd ai-course
+   git clone https://github.com/GITHUB-OWNER/mada.git
+   git clone https://github.com/GITHUB-OWNER/mada-automation.git
+   ```
+
+   | Folder | What it is |
+   | --- | --- |
+   | `mada` | The application we test. Run it and read it, but do not change it |
+   | `mada-automation` | The test automation project you build during the course |
+
+2. **Start Mada.** The first build takes a few minutes:
+
+   ```powershell
+   cd mada
+   docker compose up --build
+   ```
+
+   Then check that http://localhost:3000 opens.
+
+3. **Set up the project.** Open `mada-automation` in VS Code and follow **Setup (once)** in its README.
+
+4. **Work on your own branch:**
+
+   ```powershell
+   git switch -c my-work
+   ```
+
+## Fell behind?
+
+Commit your work, then switch to the ready starting point of the lab. For Lab 3, for example:
+
+```powershell
+git fetch
+git switch -c lab3 origin/lab3-start
+```
+
+If git cannot find the branch, it has not been shared yet. Ask the instructor.
