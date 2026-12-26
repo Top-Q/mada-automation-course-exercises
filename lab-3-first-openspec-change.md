@@ -110,7 +110,7 @@ A good name still makes sense in two years, when the suite has UI, map and fault
 
 |  | Instructions file | `config.yaml` |
 | --- | --- | --- |
-| Read | In every session, for any task | Only when OpenSpec writes a proposal, spec, design or tasks |
+| Read | In every session, for any task | Only when OpenSpec runs: `context` in every stage, `rules` when it writes that file |
 | Shapes | The code | The plan |
 | Example | HTTP only through `APIRequestContext` | At most 5 requirements per change |
 
