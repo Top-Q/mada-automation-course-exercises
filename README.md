@@ -23,7 +23,7 @@ You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 20 or newer, 
    mkdir ai-course
    cd ai-course
    git clone https://github.com/GITHUB-OWNER/mada.git
-   git clone https://github.com/GITHUB-OWNER/mada-automation.git
+   git clone https://github.com/Top-Q/mada-automation-course.git mada-automation
    ```
 
    | Folder | What it is |
