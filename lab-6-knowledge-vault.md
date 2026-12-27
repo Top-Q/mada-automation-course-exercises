@@ -64,7 +64,7 @@ You need [Obsidian](https://obsidian.md/download), a free app that shows the lin
    - `.github/skills/knowledge-vault/`: how the agent writes notes, with a template for each type
    - `tools/check_vault.py`: checks the links and the approvals
 3. In Obsidian, choose **Open folder as vault** and select the `vault` folder. Open the graph view. Every module has its own color, and the pale dots are Call and Dispatch notes that don’t exist yet.
-4. Skim only section 5 of the PRD, Call and Dispatch (3 of the 30 minutes). You don’t need the other modules in this lab.
+4. Open the PRD as a [Word document](mada-prd.docx) and skim only section 5, Call and Dispatch (3 of the 30 minutes). Copilot reads the same text from `vault/sources/mada-prd.md`. You don’t need the other modules in this lab.
 
 ## Steps
 
@@ -111,7 +111,7 @@ You need [Obsidian](https://obsidian.md/download), a free app that shows the lin
 ## Advanced
 
 - Make an approval valid only for the text that was approved: store a hash of the test case when you approve it, and make `tools/check_vault.py` fail when the text changes.
-- Change one sentence in the PRD and ask the agent which notes and test cases it affects. Check its answer in the graph.
+- Change one sentence in `vault/sources/mada-prd.md` and ask the agent which notes and test cases it affects. Check its answer in the graph.
 
 ## Challenge
 
