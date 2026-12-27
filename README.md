@@ -18,14 +18,15 @@ Start here. One project, built lab by lab: each lab continues from the one befor
 
 You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 20 or newer, [uv](https://docs.astral.sh/uv/), and [Obsidian](https://obsidian.md/download) for Lab 6.
 
-1. **Clone two repositories, next to each other.** The project looks for Mada in the folder beside it:
+1. **Put two folders next to each other.** Clone the automation project:
 
    ```powershell
    mkdir ai-course
    cd ai-course
-   git clone https://github.com/GITHUB-OWNER/mada.git
    git clone https://github.com/Top-Q/mada-automation-course.git mada-automation
    ```
+
+   You receive Mada itself separately. Put it in `ai-course` too, in a folder named `mada`, with `docker-compose.yml` directly inside it. The project looks for Mada there:
 
    | Folder | What it is |
    | --- | --- |
