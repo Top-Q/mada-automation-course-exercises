@@ -8,14 +8,15 @@ Start here. One project, built lab by lab: each lab continues from the one befor
 | [Lab 2](lab-2-codegen-to-page-objects.md) | Record a test with codegen, then turn it into page objects | 45 min | `lab2-start` |
 | [Lab 3](lab-3-first-openspec-change.md) | The first OpenSpec change (Mada API) | 70 min | `lab3-start` |
 | [Lab 4](lab-4-dispatch-end-to-end.md) | Dispatch, end to end in the UI, with OpenSpec and playwright-cli | 75 min | `lab4-start` |
-| [Lab 5](lab-5-action-catalog.md) | The action catalog | 30 min | `lab5-start` |
+| [Lab 5](lab-5-action-catalog.md) | The action catalog (instructor demo; the exercise is optional) | 30 min | `lab5-start` |
+| [Lab 6](lab-6-knowledge-vault.md) | A knowledge vault from the Mada PRD, and manual test cases | 30 min | `lab6-start` |
 
 > [!TIP]
 > Read the exercises here on GitHub, no need to clone them. Every prompt and command has a copy button, and you always see the latest version.
 
 ## Before the first lab
 
-You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 20 or newer, and [uv](https://docs.astral.sh/uv/).
+You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 20 or newer, [uv](https://docs.astral.sh/uv/), and [Obsidian](https://obsidian.md/download) for Lab 6.
 
 1. **Clone two repositories, next to each other.** The project looks for Mada in the folder beside it:
 
