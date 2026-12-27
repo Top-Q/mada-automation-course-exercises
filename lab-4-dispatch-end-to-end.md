@@ -1,7 +1,7 @@
 # Lab 4 — Dispatch, end to end in the UI, with OpenSpec and playwright-cli
 
 
-The last lab of day 1, and it uses everything built so far: the page objects and the page-objects skill from Lab 2, and the instructions file, the OpenSpec rules, the API driver and the spec from Lab 3. One OpenSpec change, `dispatch-to-fleet`, adds what a dispatcher sees in the dashboard when a call is dispatched. The agent explores Mada with playwright-cli and writes the tests. 75 minutes, in pairs.
+The first lab of day 2, and it uses everything built on day 1: the page objects and the page-objects skill from Lab 2, and the instructions file, the OpenSpec rules, the API driver and the spec from Lab 3. One OpenSpec change, `dispatch-to-fleet`, adds what a dispatcher sees in the dashboard when a call is dispatched. The agent explores Mada with playwright-cli and writes the tests. 75 minutes, in pairs.
 
 This is how real UI tests are built: the **setup goes through the API** (fast, and not what this test checks), and **only the behavior under test goes through the UI**.
 
