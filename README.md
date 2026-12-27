@@ -16,7 +16,7 @@ Start here. One project, built lab by lab: each lab continues from the one befor
 
 ## Before the first lab
 
-You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 20 or newer, [uv](https://docs.astral.sh/uv/), and [Obsidian](https://obsidian.md/download) for Lab 6.
+You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 22.20 or newer, [uv](https://docs.astral.sh/uv/), and [Obsidian](https://obsidian.md/download) for Lab 6.
 
 1. **Put two folders next to each other.** Clone the automation project:
 
