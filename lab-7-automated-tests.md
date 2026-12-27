@@ -1,15 +1,27 @@
 # Lab 7 — From a test case to an automated test
 
 
-Your vault holds manual test cases that a person approved. In this lab two agents turn one of them into a Playwright test: **one agent writes the test, and another one judges it.** A skill runs them in turn.
+Your vault holds manual test cases that a person approved. In this lab two agents turn one of them into a Playwright test: **one agent writes the test, and another one judges it.** An **orchestrator**, the skill `automate-test-case`, runs them in two stages:
+
+```mermaid
+flowchart LR
+    TC["Approved<br/>test case"] --> W
+    subgraph O["Orchestrator"]
+        W["Stage 1: write<br/>test-writer"] --> R["Stage 2: review<br/>test-reviewer"]
+        R -- "FAIL: one more try" --> W
+    end
+    R -- PASS --> T["Automated<br/>test"]
+```
+
+The orchestrator never writes or judges a test itself. It only decides who works next, and when to stop.
 
 30 minutes, in pairs. There is no Python to write: your part is the reviewer, one short Markdown file.
 
 | Part | What it does | Who makes it |
 | --- | --- | --- |
-| Skill `automate-test-case` | Checks the approval, runs the two agents, stops after two failed attempts | Ready |
-| Agent `test-writer` | Writes the test, using only actions from the catalog. Reports a missing action instead of inventing it | Ready |
-| Agent `test-reviewer` | Runs the test, and checks that every expected result is really asserted. Changes nothing | **You** |
+| **Orchestrator**: the skill `automate-test-case` | Checks the approval, runs the two stages in turn, stops after two failed attempts | Ready |
+| **Stage 1, write**: the agent `test-writer` | Writes the test, using only actions from the catalog. Reports a missing action instead of inventing it | Ready |
+| **Stage 2, review**: the agent `test-reviewer` | Runs the test, and checks that every expected result is really asserted. Changes nothing | **You** |
 
 ## Which modules can be automated
 
@@ -32,11 +44,11 @@ The PRD describes eight modules, but Mada has only three of them. The others exi
 ## Steps
 
 1. **See who does what (5 min).** Open these two files and find the answers:
-   - `.github/skills/automate-test-case/SKILL.md`: what does it do after a FAIL? What does it not tell the reviewer?
-   - `.github/agents/test-writer.agent.md`: which tool is missing from its `tools`, and why?
+   - `.github/skills/automate-test-case/SKILL.md`, the orchestrator: find its two stages. What does it do after a FAIL? What does it not tell the reviewer?
+   - `.github/agents/test-writer.agent.md`, stage 1: which tool is missing from its `tools`, and why?
 
    Then open `vault/test-cases/TC-DISPATCH-01.md`, the first test case from Lab 6. Read it, set `status: approved`, and write your name in `approved_by`. Without that, the skill stops.
-2. **Write the reviewer (10 min).** In Copilot Chat (Agent mode):
+2. **Write the reviewer, stage 2 (10 min).** In Copilot Chat (Agent mode):
 
    ```text
    Generate a custom agent named test-reviewer in .github/agents/. It gets the path of a test
@@ -48,13 +60,13 @@ The PRD describes eight modules, but Mada has only three of them. The others exi
    ```
 
    Open the file and check three things: `tools` has `read`, `search` and `execute` but no `edit`; the body says that a green run is not enough; the first line of the answer is PASS or FAIL.
-3. **Run the skill (10 min).** In a new chat:
+3. **Run the orchestrator (10 min).** In a new chat:
 
    ```text
    Use the automate-test-case skill on TC-DISPATCH-01.
    ```
 
-   Allow the pytest command when Copilot asks. While it works, watch which agent is running. At the end, open `tests/ui/test_tc_dispatch_01.py` and compare it with the test case. Then commit:
+   Allow the pytest command when Copilot asks. While it works, watch it go from the writer to the reviewer. At the end, open `tests/ui/test_tc_dispatch_01.py` and compare it with the test case. Then commit:
 
    ```powershell
    git add .
