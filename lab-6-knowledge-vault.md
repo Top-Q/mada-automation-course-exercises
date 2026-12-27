@@ -3,7 +3,7 @@
 
 Your project can test Mada, and with the catalog from the Lab 5 demo an agent can find its way around the code. What it still doesn’t know is what Mada should do. The Mada PRD says that, for eight modules. In this lab it becomes a vault of linked notes inside your project, committed with the code. Seven modules are already in the vault. **Copilot adds the one you work on, Call and Dispatch,** and drafts test cases from it.
 
-You finish with three approved manual test cases; automating them is a separate lab. 30 minutes, in pairs. Copilot does the writing; you read and approve.
+You finish with three approved manual test cases; automating one of them is [Lab 7](lab-7-automated-tests.md). 30 minutes, in pairs. Copilot does the writing; you read and approve.
 
 The catalog from Lab 5 says **how to drive Mada**; the vault says **what Mada should do**. Automating a test case needs both.
 
@@ -119,4 +119,4 @@ You need [Obsidian](https://obsidian.md/download), a free app that shows the lin
 
 ---
 
-[← Lab 5](lab-5-action-catalog.md) · [All exercises](README.md)
+[← Lab 5](lab-5-action-catalog.md) · [All exercises](README.md) · [Lab 7 →](lab-7-automated-tests.md)

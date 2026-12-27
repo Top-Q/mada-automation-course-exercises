@@ -3,7 +3,7 @@
 > [!NOTE]
 > The instructor shows this lab as a demo. Do it yourself if you want the practice. You don’t need it for Lab 6, which starts from a branch that already has the catalog.
 
-Your project now has page objects and an API driver. An agent that writes the next test should reuse them, not invent new locators, and to do that it has to find them. In this lab you give every class and public method an AI-readable docstring, and a ready tool turns those docstrings into a catalog the agent can read. 30 minutes, in pairs. The catalog is one of the inputs of the test generator pipeline in Lab 7.
+Your project now has page objects and an API driver. An agent that writes the next test should reuse them, not invent new locators, and to do that it has to find them. In this lab you give every class and public method an AI-readable docstring, and a ready tool turns those docstrings into a catalog the agent can read. 30 minutes, in pairs. The test writer agent in Lab 7 works from this catalog.
 
 ## The docstring format
 

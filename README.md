@@ -10,6 +10,7 @@ Start here. One project, built lab by lab: each lab continues from the one befor
 | [Lab 4](lab-4-dispatch-end-to-end.md) | Dispatch, end to end in the UI, with OpenSpec and playwright-cli | 75 min | `lab4-start` |
 | [Lab 5](lab-5-action-catalog.md) | The action catalog (instructor demo; the exercise is optional) | 30 min | `lab5-start` |
 | [Lab 6](lab-6-knowledge-vault.md) | A knowledge vault from the Mada PRD, and manual test cases | 30 min | `lab6-start` |
+| [Lab 7](lab-7-automated-tests.md) | From a test case to an automated test: one agent writes it, another one judges it | 30 min | `lab7-start` |
 
 > [!TIP]
 > Read the exercises here on GitHub, no need to clone them. Every prompt and command has a copy button, and you always see the latest version.
