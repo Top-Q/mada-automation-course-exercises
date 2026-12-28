@@ -14,7 +14,7 @@ In 70 minutes your pair writes the agent’s instructions file and then goes thr
 | 3. Propose | The agent writes the change `release-gate-api` | 5 min |
 | 4. Review | Read the change with six questions and fix it | 10 min |
 | 5. Apply | The agent builds the tasks and runs the tests. You watch, and answer if it pauses | 15 min |
-| 6. Verify | Run the gate yourself, run the whole suite, open Allure, compare with the no-context run | 10 min |
+| 6. Verify | Run the gate yourself, run the whole suite, open Allure, go through the checklist | 10 min |
 | 7. Archive | The change becomes `openspec/specs/` | 2 min |
 
 The change is the **release gate through the REST API**: incident intake, dispatch and resolve, with their refusals. API only, because it is fast and stable. The API driver it builds is what Lab 4 uses to set up its UI tests, and Lab 4’s UI scenarios go into the spec you write today.
@@ -161,19 +161,17 @@ allure generate --clean allure-results
 allure open
 ```
 
-In the report, check that every call to Mada shows as a named step.
+Without instructions, the agent guessed (slide “No instructions? The agent guesses”). Did yours? Check your own result:
 
-Then fill in the table. The first column is the dry run of the same task with no instructions file and no spec (slide “Same task, two agents”):
+- [ ] The smoke tests pass twice in a row
+- [ ] The reset is in an autouse fixture in `tests/conftest.py`
+- [ ] HTTP goes only through `APIRequestContext`
+- [ ] In the Allure report, every call to Mada shows as a step, named for the action
+- [ ] Every status and endpoint in the tests exists in `..\mada`
+- [ ] A test checks that AMB-103, in maintenance, is refused
+- [ ] Every test traces to a requirement in the spec
 
-| Check | No context (dry run) | Lab 3 (from the spec) |
-| --- | --- | --- |
-| Tests pass, twice in a row |  |  |
-| Reset in an autouse fixture in `tests/conftest.py` |  |  |
-| HTTP only through `APIRequestContext` |  |  |
-| One `allure.step` per call, named for the action |  |  |
-| Statuses and endpoints exist in Mada |  |  |
-| AMB-103 in maintenance is checked |  |  |
-| Every test traces to a requirement |  |  |
+If a line is not true, ask the agent to fix it, then run the gate again.
 
 **Step 7 — Archive.**
 
@@ -211,7 +209,7 @@ Does it fail? It should not, if every test starts with a reset: reset clears the
 - [ ] `openspec/config.yaml` has a short `context:` and the team’s `rules:`, committed
 - [ ] The change had at most 5 requirements, and you wrote your review findings in `notes.md`
 - [ ] `uv run pytest -m smoke` passes twice in a row
-- [ ] The comparison table is filled in, and the Lab 2 UI test still passes
+- [ ] The Step 6 checklist is complete, and the Lab 2 UI test still passes
 - [ ] The change is archived and `openspec/specs/` holds a capability named after what Mada does, committed
 
 ## Troubleshooting
