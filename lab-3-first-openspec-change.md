@@ -97,16 +97,7 @@ rules:
 
 Each rule exists because something went wrong without it. Without them, the same propose gave 23 requirements and 5,100 words, and no tasks to apply.
 
-**Naming capabilities.** In an application, capabilities are the features. In a test project it is less obvious, and the easy names are wrong:
-
-| Kind | Examples | Where it goes |
-| --- | --- | --- |
-| What Mada does | `incident-lifecycle`, `fleet`, `reports`, `live-map` | A capability |
-| What the suite itself guarantees | `suite-isolation`, `suite-reporting` | A capability, prefixed `suite-` |
-| A test layer | API, UI, map | The scenario’s wording |
-| A release tier | smoke, release gate, regression | The pytest marker and `context:` |
-
-A good name still makes sense in two years, when the suite has UI, map and fault-injection checks too. Split a capability when it grows past 10–15 requirements or gets different owners, never by layer.
+**Naming capabilities.** Name a capability after what Mada does, such as `incident-lifecycle`, never after a test layer or a release tier. A good name still makes sense when the suite has UI, map and fault-injection checks too.
 
 |  | Instructions file | `config.yaml` |
 | --- | --- | --- |
