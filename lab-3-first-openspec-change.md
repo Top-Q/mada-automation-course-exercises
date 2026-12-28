@@ -67,7 +67,7 @@ git add .github/copilot-instructions.md
 git commit -m "Instructions file with team conventions"
 ```
 
-**Step 0 — Check OpenSpec.** The OpenSpec skills are already in the repo, in `.github/skills/openspec-*`, next to the page-objects skill, and `openspec/config.yaml` holds only its template. In Copilot Chat, type `/openspec` and check that `/openspec-explore`, `/openspec-propose`, `/openspec-apply-change` and `/openspec-archive-change` appear. If they don’t, restart VS Code.
+**Step 0 — Check OpenSpec.** The OpenSpec skills are already in the repo, in `.github/skills/openspec-*`, next to the page-objects skill, and `openspec/config.yaml` holds only its template. In Copilot Chat, type `/openspec` and check that `/openspec-explore`, `/openspec-propose`, `/openspec-update-change`, `/openspec-apply-change` and `/openspec-archive-change` appear. If they don’t, restart VS Code.
 
 **Step 1 — Context.** In Copilot Chat (agent mode):
 
@@ -136,7 +136,7 @@ The agent creates `openspec/changes/release-gate-api/` with `proposal.md`, `desi
 Also check that every task traces to a requirement. Fix what you find, in the files or with:
 
 ```text
-Update the OpenSpec change release-gate-api: <your fixes>. Change only its files.
+/openspec-update-change release-gate-api: <your fixes>
 ```
 
 Commit the reviewed change before you apply it.
