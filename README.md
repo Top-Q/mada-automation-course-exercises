@@ -13,21 +13,23 @@ Start here. One project, built lab by lab: each lab continues from the one befor
 | [Lab 7](lab-7-automated-tests.md) | From a test case to an automated test: one agent writes it, another one judges it | 30 min | `lab7-start` |
 
 > [!TIP]
-> Read the exercises here on GitHub, no need to clone them. Every prompt and command has a copy button, and you always see the latest version.
+> Read the exercises here on GitHub. You clone this repository only once, to get Mada. Every prompt and command has a copy button, and you always see the latest version.
 
 ## Before the first lab
 
 You need Git, Docker Desktop, VS Code with GitHub Copilot, Node.js 22.20 or newer, [uv](https://docs.astral.sh/uv/), and [Obsidian](https://obsidian.md/download) for Lab 6.
 
-1. **Put two folders next to each other.** Clone the automation project:
+1. **Put two folders next to each other.** Clone the automation project and this repository, then copy Mada out of it:
 
    ```powershell
    mkdir ai-course
    cd ai-course
    git clone https://github.com/Top-Q/mada-automation-course.git mada-automation
+   git clone https://github.com/Top-Q/mada-automation-course-exercises.git exercises
+   Copy-Item -Recurse exercises/mada mada
    ```
 
-   You receive Mada itself separately. Put it in `ai-course` too, in a folder named `mada`, with `docker-compose.yml` directly inside it. The project looks for Mada there:
+   `ai-course` now has `mada` next to `mada-automation`, with `docker-compose.yml` directly inside `mada`. The project looks for Mada there. You will not need the `exercises` folder again:
 
    | Folder | What it is |
    | --- | --- |

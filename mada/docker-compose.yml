@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: mada_postgres
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mada_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # MQTT Broker (Mosquitto)
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    container_name: mada_mosquitto
+    restart: always
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  # RabbitMQ Message Broker
+  rabbitmq:
+    image: rabbitmq:3.11-management-alpine
+    container_name: mada_rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"     # AMQP protocol
+      - "15672:15672"   # Management Web UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  # Node.js Express REST & UDP API
+  backend:
+    build: ./backend
+    container_name: mada_backend
+    restart: always
+    ports:
+      - "3001:3001"         # Express HTTP REST API / SSE WebSockets
+      - "41234:41234/udp"   # UDP socket port for GPS AVL Telemetry
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@db:5432/mada_db?schema=public"
+      MQTT_URL: "mqtt://mqtt:1883"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+      PORT: 3001
+      UDP_PORT: 41234
+    depends_on:
+      - db
+      - mqtt
+      - rabbitmq
+
+  # Report worker service (RabbitMQ consumer)
+  worker:
+    build: ./worker
+    container_name: mada_worker
+    restart: always
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@db:5432/mada_db?schema=public"
+      RABBITMQ_URL: "amqp://guest:guest@rabbitmq:5672"
+    depends_on:
+      - db
+      - rabbitmq
+
+  # Vehicle Fleet Simulator (MQTT & UDP client)
+  simulator:
+    build: ./simulator
+    container_name: mada_simulator
+    restart: always
+    environment:
+      MQTT_URL: "mqtt://mqtt:1883"
+      UDP_HOST: "backend"
+      UDP_PORT: 41234
+    depends_on:
+      - backend
+      - mqtt
+
+  # React Frontend (Vite)
+  frontend:
+    build: ./frontend
+    container_name: mada_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_URL: "http://localhost:3001"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
