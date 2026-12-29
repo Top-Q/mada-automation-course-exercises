@@ -10,7 +10,7 @@ Start here. One project, built lab by lab: each lab continues from the one befor
 | [Lab 4](lab-4-dispatch-end-to-end.md) | Dispatch, end to end in the UI, with OpenSpec and playwright-cli | 75 min | `lab4-start` |
 | [Lab 5](lab-5-action-catalog.md) | The action catalog (instructor demo; the exercise is optional) | 30 min | `lab5-start` |
 | [Lab 6](lab-6-knowledge-vault.md) | A knowledge vault from the Mada PRD, and manual test cases | 30 min | `lab6-start` |
-| [Lab 7](lab-7-automated-tests.md) | From a test case to an automated test: one agent writes it, another one judges it | 30 min | `lab7-start` |
+| [Lab 7](lab-7-automated-tests.md) | A team of agents: an orchestrator and three agents turn a test case into a test | 90 min | `lab7-start` |
 | [Map exercise](map-exercise.md) | Optional: choose and write your own tests for the live map | 30 min | `lab5-start` |
 | [Playwright CLI exercise](playwright-cli-exercise.md) | Drive Mada from the command line with playwright-cli (day 2, before Lab 4) | 20 min | Any branch |
 
