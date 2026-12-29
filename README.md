@@ -12,6 +12,7 @@ Start here. One project, built lab by lab: each lab continues from the one befor
 | [Lab 6](lab-6-knowledge-vault.md) | A knowledge vault from the Mada PRD, and manual test cases | 30 min | `lab6-start` |
 | [Lab 7](lab-7-automated-tests.md) | From a test case to an automated test: one agent writes it, another one judges it | 30 min | `lab7-start` |
 | [Map exercise](map-exercise.md) | Optional: choose and write your own tests for the live map | 30 min | `lab5-start` |
+| [Playwright CLI exercise](playwright-cli-exercise.md) | Drive Mada from the command line with playwright-cli (day 2, before Lab 4) | 20 min | Any branch |
 
 > [!TIP]
 > Read the exercises here on GitHub. You clone this repository only once, to get Mada. Every prompt and command has a copy button, and you always see the latest version.
